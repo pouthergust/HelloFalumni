@@ -1,27 +1,42 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import GoToList from '../Buttons/GoToList';
+import { Student } from '../../models/forms/Student';
+import { listStudents } from '../../services/data';
 import Title from '../Title';
 
 function Students() {
-  const students = [
-    { student: 'Stefany Camargo',   date: '10/03' },
-    { student: 'Beatriz Larza',     date: '12/03' },
-    { student: 'Maria Cristina',    date: '14/03' },
-    { student: 'Angelia k. Vieira', date: '17/03' },
-    { student: 'Nelly Canetero',    date: '20/03' },
-    { student: 'Magali Correia',    date: '21/03' },
-  ]
+  const [students, setStudents] = useState<Student[]>([]);
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    listStudents()
+      .then((savedStudents) => {
+        setStudents(savedStudents);
+      })
+      .catch(() => setError('Não foi possível carregar os alunos.'))
+      .finally(() => setIsLoading(false));
+  }, []);
+
+  const upcomingStudents = useMemo(() => {
+    return [...students]
+      .sort((first, second) => (first.dueDate || '').localeCompare(second.dueDate || ''))
+      .slice(0, 6);
+  }, [students]);
 
   return (
     <div className="container">
-      <GoToList title="Alunos" navigateTo="/alunos"/>
+      <GoToList title="Alunos" navigateTo="/lista/alunos"/>
       <Title title="Mensalidades proximas"/>
+      {isLoading ? <p>Carregando mensalidades...</p> : null}
+      {error ? <p>{error}</p> : null}
+      {!isLoading && !upcomingStudents.length ? <p>Nenhum aluno cadastrado.</p> : null}
       <ul>
-        {students.map((element, index) => {
+        {upcomingStudents.map((element, index) => {
           return (
-            <li key={index} className="c-students__items">
-              <span>{element.student}</span>
-              <span>{element.date}</span>
+            <li key={element.id || index} className="c-students__items">
+              <span>{element.name}</span>
+              <span>{element.dueDate || 'Sem vencimento'}</span>
             </li>
           )
         })}

@@ -1,15 +1,14 @@
 import { 
   browserLocalPersistence, 
-  getAuth, 
   setPersistence, 
   signInWithEmailAndPassword 
 } from "firebase/auth"
 import { FormEvent, useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { auth } from "../../services/firebase"
 
 function FormLogin()  {
   const navigate = useNavigate()
-  const auth = getAuth()
   const [ email, setEmail ] = useState('')
   const [ password, setPassword ] = useState('')
 
@@ -20,13 +19,11 @@ function FormLogin()  {
       .then(() => {
         return signInWithEmailAndPassword(auth, email, password)
           .then(() => {
-            const user = getAuth().currentUser
+            const user = auth.currentUser
             if (user) navigate('/home')
-          }).catch((error) => { throw Error(error) })
+          }).catch((error: unknown) => { throw Error(String(error)) })
       })
-      .catch((error) => { throw Error(error) })
-
-    // return <Navigate to='/home' />
+      .catch((error: unknown) => { throw Error(String(error)) })
   }
 
   return (
@@ -50,7 +47,7 @@ function FormLogin()  {
         />
         
         <div className="c-buttons__wrapper --pw-recovery">
-          <button className="c-button --ter --pw-recovery" type="submit">
+        <button className="c-button --ter --pw-recovery" type="button">
             <sup className="c-button__content --pw-recovery">Esqueci minha senha</sup>
           </button>
         </div>

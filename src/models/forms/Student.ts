@@ -1,4 +1,6 @@
 export type Student = {
+  id?: string;
+  adminId?: string;
   name: string;
   rg: string;
   cpf: string;
@@ -8,18 +10,22 @@ export type Student = {
   street: string;
   city: string;
   uf: string;
-  room: string;
+  roomId: string;
+  roomName: string;
   day: string;
-  class: string;
+  classId: string;
+  className: string;
   dateStart: string;
   dateEnd: string;
   paymentMethod: string;
   dueDate: string;
   parcel: number | string;
   parcelValue: number | string;
-}   
+};
 
 export const studentInitialState = {
+  id: '',
+  adminId: '',
   name: '',
   rg: '',
   cpf: '',
@@ -29,14 +35,15 @@ export const studentInitialState = {
   street: '',
   city: '',
   uf: '',
-  room: '',
+  roomId: '',
+  roomName: '',
   day: '',
-  class: '',
-  dateStart: `${new Date().getDay()}`,
-  dateEnd: `${new Date().getDay()}`,
+  classId: '',
+  className: '',
+  dateStart: '',
+  dateEnd: '',
   paymentMethod: '',
-  dueDate: `${new Date().getDay()}`,
-  parcel: '1',
-  parcelValue: '1'
-}
-
+  dueDate: '',
+  parcel: '',
+  parcelValue: '',
+};

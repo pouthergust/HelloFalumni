@@ -24,7 +24,10 @@ function NewButton() {
           />
         </button>
       </div>
-      <CreateButton isShowing={createIsShowing}/>
+      <CreateButton
+        isShowing={createIsShowing}
+        onClose={() => setcreateIsShowing(false)}
+      />
     </>
   );
 }

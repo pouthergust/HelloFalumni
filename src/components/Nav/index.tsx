@@ -5,7 +5,8 @@ import userIcon from '../../assets/account_circle.svg'
 import menuIcon from '../../assets/sandwich.svg'
 import closeIcon from '../../assets/close.svg'
 import ellipse from '../../assets/Ellipse.svg'
-import { getAuth } from 'firebase/auth';
+import { signOut } from 'firebase/auth';
+import { auth } from '../../services/firebase';
 
 type NavMenuItem = {
   title: string
@@ -14,12 +15,13 @@ type NavMenuItem = {
 
 function Nav() { 
   const options: NavMenuItem[] = [
-    { title: 'alunos', navigateTo: '/alunos'},
-    { title: 'cursos', navigateTo: '/cursos'},
-    { title: 'turmas', navigateTo: '/turmas'},
+    { title: 'alunos', navigateTo: '/lista/alunos'},
+    { title: 'cursos', navigateTo: '/lista/cursos'},
+    { title: 'turmas', navigateTo: '/lista/turmas'},
   ]
 
   const [ isMenuExpanded, setIsMenuExpanded] = useState(false);
+  const userName = auth.currentUser?.displayName || auth.currentUser?.email || 'Usuário';
 
   const linkStyle = {
     textDecoration: 'none',
@@ -31,8 +33,7 @@ function Nav() {
   }
 
   const logoff = () => {
-    sessionStorage.removeItem('user')
-    getAuth().signOut()
+    signOut(auth)
   }
 
   return (
@@ -54,8 +55,8 @@ function Nav() {
       <div className="c-menu">
         <img width="45px" src={userIcon} alt="imagem do usuario" />
         <div className="c-menu__userInfo">
-          <h2 className="c-menu__greetings">Olá, Fabiana</h2>
-          <span className="c-menu__occupation">Professora</span>
+          <h2 className="c-menu__greetings">Olá, {userName}</h2>
+          <span className="c-menu__occupation">Área administrativa</span>
         </div>
         <button className="c-button --ter" onClick={() => setIsMenuExpanded(!isMenuExpanded)}>
           <img src={isMenuExpanded ? closeIcon : menuIcon} alt="menu Toggle" />

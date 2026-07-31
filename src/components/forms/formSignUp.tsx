@@ -16,7 +16,7 @@ function FormSignUp() {
       
       createUserWithEmailAndPassword(auth, user.email, user.password)
         .then(() => { navigate('/login') })
-        .catch((error) => { throw Error(error) })
+        .catch((error: unknown) => { throw Error(String(error)) })
     }
 
     const formFields: FormField[] = [

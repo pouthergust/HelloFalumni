@@ -1,21 +1,25 @@
-import { Class } from "./Class"
-import { Period } from "./Period"
-
 export type Room = {
+  id?: string;
+  adminId?: string;
   name: string;
-  class?: Class | string;
-  classStart: Date | string;
-  classEnd: Date | string;
+  classId: string;
+  className: string;
+  classStart: string;
+  classEnd: string;
   day: string;
-  period: Period | string;
+  periodId: string;
+  periodName: string;
 }   
 
 export const roomInitialState = {
+  id: '',
+  adminId: '',
   name: '',
-  class: '',
-  classStart: `${new Date().getTime()}`,
-  classEnd: `${new Date().getTime()}`,
+  classId: '',
+  className: '',
+  classStart: '',
+  classEnd: '',
   day: '',
-  period: '',
+  periodId: '',
+  periodName: '',
 }
-

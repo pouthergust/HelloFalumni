@@ -5,9 +5,10 @@ import plusIcon from '../../assets/plus.svg'
 
 type CreateButtonProps = {
   isShowing: boolean
+  onClose: () => void
 }
 
-function CreateButton({ isShowing }: CreateButtonProps) {
+function CreateButton({ isShowing, onClose }: CreateButtonProps) {
   const navigate = useNavigate();
   const buttons = ['aluno', 'turma', 'curso', 'período']
 
@@ -17,12 +18,14 @@ function CreateButton({ isShowing }: CreateButtonProps) {
     } else {
       navigate(`/cadastro/periodo`)
     }
+
+    onClose()
   }
 
   return (
     <div 
       className={`backdrop ${isShowing ? '--isShowing' : '' }`} 
-      onClick={() => isShowing = false}
+      onClick={onClose}
     >
       <div className={`c-button__wrapper --createButton ${isShowing ? '--isShowing' : '' }`}>
         {buttons.map((element, index) => {

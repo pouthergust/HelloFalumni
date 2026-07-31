@@ -1,33 +1,41 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { signInWithPopup, GoogleAuthProvider, getAuth } from 'firebase/auth'
-
+import {
+  browserLocalPersistence,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  setPersistence,
+  signInWithPopup,
+} from 'firebase/auth';
 
 import googleIcon from '../assets/googleIcon.svg';
 import logo from '../assets/logo.svg';
 import { FormLogin } from '../components/forms';
+import { auth } from '../services/firebase';
 
 function Login()  {
   const navigate = useNavigate()
   
   const handleGoogleAuth = () => {
-    const provider = new GoogleAuthProvider()
-    const auth = getAuth()
+    const provider = new GoogleAuthProvider();
 
-    signInWithPopup(auth, provider)
-    .then(() => {
-      const user = getAuth().currentUser
-      if (user) {
-        sessionStorage.setItem('user', JSON.stringify(user))
-        navigate('/home')
-      }
-    })
-    .catch((error) => { throw Error(error) })
+    setPersistence(auth, browserLocalPersistence)
+      .then(() => signInWithPopup(auth, provider))
+      .then(() => {
+        navigate('/home');
+      })
+      .catch((error: unknown) => { throw Error(String(error)) })
   }
 
   useEffect(() => {
-    if (sessionStorage.user) navigate('/home')
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        navigate('/home');
+      }
+    });
+
+    return unsubscribe;
   }, [navigate])
 
   return (

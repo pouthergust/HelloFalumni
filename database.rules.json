@@ -1,16 +1,28 @@
 {
-  "rules": {    
-		"classes": {
+  "rules": {
+    "classes": {
       ".read": "auth != null",
-      ".write": "auth != null && (!data.exists() || data.child('adminId').val() == auth.id)",
-      "rooms": {
-      	".read": "auth != null",
-      	".write": "auth != null && (!data.exists() || data.child('adminId').val() == auth.id)",
-        "students": {
-        ".read": "auth != null",
-        ".write": "auth != null && (!data.exists() || data.child('adminId').val() == auth.id)"
-        }
-    	}
+      "$classId": {
+        ".write": "auth != null && newData.child('adminId').val() == auth.uid"
+      }
+    },
+    "periods": {
+      ".read": "auth != null",
+      "$periodId": {
+        ".write": "auth != null && newData.child('adminId').val() == auth.uid"
+      }
+    },
+    "rooms": {
+      ".read": "auth != null",
+      "$roomId": {
+        ".write": "auth != null && newData.child('adminId').val() == auth.uid"
+      }
+    },
+    "students": {
+      ".read": "auth != null",
+      "$studentId": {
+        ".write": "auth != null && newData.child('adminId').val() == auth.uid"
+      }
     }
   }
 }
